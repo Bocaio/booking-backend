@@ -71,6 +71,7 @@ const errorMiddleWare: ErrorRequestHandler = (error, req, res, next) => {
     error instanceof jwt.TokenExpiredError
   ) {
     sendError(res, error.message, 401, { code: ErrorCode.UNAUTHORIZED });
+    return;
   }
 
   if (error instanceof ValidationError) {
